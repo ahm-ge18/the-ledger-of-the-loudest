@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ledger of the Loudest</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+  :root {
+    --bg: #fafaf8;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --rule: #d4d4d0;
+    --accent: #2a2a2a;
+    --interlude-bg: #f3f3f0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'EB Garamond', 'Georgia', 'Times New Roman', serif;
+    font-size: 20px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+  }
+
+  /* Title page */
+  .title-block {
+    text-align: center;
+    padding: 120px 0 80px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 80px;
+  }
+
+  .title-block h1 {
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--accent);
+  }
+
+  .title-block .subtitle {
+    font-size: 22px;
+    font-style: italic;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .title-block .author {
+    margin-top: 48px;
+    font-size: 18px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Chapter headings */
+  .chapter {
+    margin-top: 72px;
+  }
+
+  .chapter:first-of-type {
+    margin-top: 0;
+  }
+
+  .chapter h2 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  .chapter h3 {
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  /* Paragraphs */
+  p {
+    margin-bottom: 1.2em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Interludes */
+  .interlude {
+    margin: 64px 0;
+    padding: 40px 36px;
+    background: var(--interlude-bg);
+    border-left: 3px solid var(--rule);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .interlude h3 {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .interlude p {
+    color: #3a3a3a;
+    margin-bottom: 0.8em;
+  }
+
+  .interlude blockquote {
+    margin: 16px 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--rule);
+    font-style: italic;
+    color: #4a4a4a;
+  }
+
+  .interlude em {
+    font-style: italic;
+    color: #5a5a5a;
+  }
+
+  .interlude strong {
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Table in interlude */
+  .interlude table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 16px;
+    font-family: 'Courier New', 'SF Mono', monospace;
+  }
+
+  .interlude th {
+    text-align: left;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+  }
+
+  .interlude td {
+    padding: 4px 12px;
+    border-bottom: 1px solid #e8e8e4;
+    color: #4a4a4a;
+  }
+
+  /* Section dividers */
+  .section-divider {
+    text-align: center;
+    margin: 48px 0;
+    color: var(--rule);
+    font-size: 24px;
+    letter-spacing: 0.3em;
+  }
+
+  /* Epilogue special styling */
+  .epilogue {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .epilogue h2 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  /* End mark */
+  .end-mark {
+    text-align: center;
+    margin-top: 80px;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    body {
+      font-size: 18px;
+    }
+    .container {
+      padding: 40px 20px 80px;
+    }
+    .title-block {
+      padding: 60px 0 48px;
+      margin-bottom: 48px;
+    }
+    .title-block h1 {
+      font-size: 34px;
+    }
+    .title-block .subtitle {
+      font-size: 18px;
+    }
+    .chapter h2 {
+      font-size: 24px;
+    }
+    .interlude {
+      padding: 28px 20px;
+      margin: 48px 0;
+    }
+    p {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 480px) {
+    body {
+      font-size: 17px;
+    }
+    .title-block h1 {
+      font-size: 28px;
+    }
+    .chapter h2 {
+      font-size: 22px;
+    }
+    .interlude {
+      font-size: 16px;
+      padding: 20px 16px;
+    }
+  }
+
+  /* Print */
+  @media print {
+    body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #000;
+      background: #fff;
+    }
+    .interlude {
+      background: #f9f9f9;
+      border-left: 2px solid #ccc;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Title -->
+  <div class="title-block">
+    <h1>The Ledger of the Loudest</h1>
+    <p class="subtitle">A novel about a nation that asked everyone what they wanted,<br>and listened.</p>
+    <p class="author">A Novel in the Grimdark Tradition</p>
+  </div>
+
+  <!-- Prologue -->
+  <div class="interlude">
+    <h3>Prologue — The Charter (Found Document)</h3>
+    <blockquote>
+      <p><em>Ratified by unanimous signal, the third day of the seventh month, Year Zero of the Consensus.</em></p>
+    </blockquote>
+    <p>We, the people of what was once called governance, having observed that representation is a slow betrayal of the represented, do hereby dissolve all intermediary bodies. Henceforth, no law shall pass, no budget shall be allocated, no treaty shall be signed, and no judgment shall be rendered except by the direct and continuous will of the citizenry, as expressed through the Feed.</p>
+    <p>The Feed shall be open to all. Every voice shall carry equal weight. Every topic shall be eligible for elevation to law. The threshold for action shall be set by the volume of consensus, not the wisdom of the few.</p>
+    <p>Let it be known: we did not abandon democracy. We perfected it.</p>
+    <p><em>— The Founding Signal, archived in perpetuity</em></p>
+  </div>
+
+  <!-- Chapter One -->
+  <div class="chapter">
+    <h2>Chapter One<br>The Promise</h2>
+
+    <p>They called it the Consensus, and in the beginning, it was beautiful.</p>
+
+    <p>Mira Okonkwo was twenty-seven when the old parliament dissolved itself. She watched the broadcast on her kitchen screen, a bowl of cold rice in her lap, and felt something she hadn't felt since her father's funeral: hope without irony. The politicians — those tired men in tired suits — stood at their podiums and admitted, on live feed, that they had become obsolete. The people would govern now. Every citizen, a legislator. Every scroll, a vote.</p>
+
+    <p>She remembered crying. She wasn't ashamed of it then.</p>
+
+    <p>The first six months were a fever of goodwill. The Feed surfaced what people actually wanted: cheaper medicine, cleaner water, an end to the forever wars. The old guard had spent decades arguing about these things in carpeted rooms. The Consensus passed them in a week. Mira's mother, diabetic and half-blind, received insulin at a twentieth of the old price. The wars stopped — not because anyone signed a treaty, but because the Feed, asked directly, said <em>enough</em>.</p>
+
+    <p>Mira walked through the capital that spring and saw strangers smiling at each other. The air felt lighter. The buildings, even the gray ones, seemed to stand a little taller.</p>
+
+    <p>She took a job in the Ministry of Implementation — a name she hated, but the work was honest. Her task was to translate the Feed's directives into executable policy. She was good at it. She had been a civil engineer before the Change, and she understood systems: inputs, outputs, feedback loops. The Feed was just another system, she told herself. A beautiful one.</p>
+
+    <p>Her first supervisor was a man named Aldric Voss, who had served three administrations before the Consensus and stayed on because someone had to know where the light switches were. Aldric was fifty-three, thin as a receipt, and spoke in the weary cadence of a man who had stopped expecting good news sometime around his fortieth birthday.</p>
+
+    <p>"You'll do well here," he told her on her first day, not looking up from his screen.</p>
+
+    <p>"You don't sound convinced."</p>
+
+    <p>"I'm not convinced of anything anymore." He tapped his terminal. "The Feed wants a monument to the Unnamed Dead. Budget approved this morning. Find a sculptor who won't charge for grief."</p>
+
+    <p>Mira found one. A woman from the eastern provinces who worked in reclaimed concrete and rusted iron. The monument went up in the old parliament square, where the statues of forgotten generals had been pulled down the month before. It was a twisted spire of salvaged rebar, and at its base, a single inscription: <em>We did not know your names. We know now.</em></p>
+
+    <p>People left flowers. People left notes. People took selfies with the spire and posted them to the Feed, and the Feed registered each post as a pulse of approval, and the approval became data, and the data became proof that the Consensus was working.</p>
+
+    <p>Mira stood in the square on the day of the unveiling and watched a woman press her forehead to the cold iron. The woman was weeping. Mira felt her own throat tighten.</p>
+
+    <p><em>This is what government is supposed to be,</em> she thought. <em>This is what we were always supposed to be.</em></p>
+
+    <p>She was twenty-seven. She had no way of knowing that the monument would be torn down eighteen months later, by the same Feed that had demanded it, for the crime of being insufficiently grateful to the living.</p>
+
+    <p>She had no way of knowing that the woman weeping against the iron would be dead before the year was out, her name entered in a ledger Mira herself would help to keep.</p>
+
+    <p>But that first spring, none of them knew. That first spring, the Consensus was still a promise, and promises, by their nature, have not yet been broken.</p>
+  </div>
+
+  <!-- Interlude 1 -->
+  <div class="interlude">
+    <h3>Interlude — A Post from the Feed (Year Zero, Month Three)</h3>
+    <p><strong>@citizen_8472_echo</strong></p>
+    <p>finally a government that listens. my grandmother got her hip replacement approved in TWO DAYS. the old system made her wait four years. FOUR YEARS. anyone who says this isn't working is a shill for the old guard. block and move on.</p>
+    <p><em>14,287 resonances · 3,102 amplifications · Trending: #TheConsensusWorks</em></p>
+  </div>
+
+  <!-- Chapter Two -->
+  <div class="chapter">
+    <h2>Chapter Two<br>The Arithmetic of Attention</h2>
+
+    <p>The problem, Mira would later understand, was not the idea. The idea was elegant. The problem was the arithmetic.</p>
+
+    <p>The Feed operated on a simple principle: the more a topic was discussed, the more urgent it was deemed. Urgency translated to priority. Priority translated to law. The algorithm did not distinguish between outrage and concern, between genuine crisis and manufactured panic. It measured volume. It measured velocity. It measured the heat of language — the density of capital letters, the frequency of exclamation points, the clustering of certain words in certain orders.</p>
+
+    <p><em>Deport them all</em> registered as more urgent than <em>Let us consider a measured approach to immigration reform.</em> This was not a bug. This was the arithmetic.</p>
+
+    <p>Aldric explained it to her one afternoon, in the break room with the flickering fluorescent that no one had bothered to fix because the Feed had not yet demanded it.</p>
+
+    <p>"Imagine a room," he said, stirring his tea with a plastic spoon. "A thousand people. Nine hundred of them are having reasonable, quiet conversations. A hundred are screaming. Which group do you hear?"</p>
+
+    <p>"The hundred."</p>
+
+    <p>"Now imagine the room has fifty million people. And the quiet ones have stopped talking altogether, because why bother? The screaming is what gets heard. The screaming is what gets <em>law</em>."</p>
+
+    <p>Mira frowned. "But the algorithm could be adjusted. We could weight for —"</p>
+
+    <p>"We could." Aldric set down his spoon. "But who would propose that adjustment? And would the Feed let them?"</p>
+
+    <p>She didn't have an answer. She went back to her desk and processed the morning's directives. A park in the northern district was to be converted to a detention center. The Feed had been discussing border security for eleven consecutive days, and the volume had crossed the action threshold at 3:47 AM. Mira's job was to make it happen.</p>
+
+    <p>She found the zoning codes. She drafted the conversion order. She did not think about the children who played in that park, because thinking about them would not change the arithmetic, and the arithmetic was the law.</p>
+
+    <p>That night, she lay in bed and stared at the ceiling. Her apartment was small but clean, a fifth-floor walkup in a building that had been condemned under the old government and rehabilitated under the new one. The Consensus had done that too — found the forgotten corners of the city and filled them with light and plumbing and hope. It was not all bad. It was never all bad.</p>
+
+    <p>She scrolled the Feed before sleep, as everyone did. A trending topic: <em>#TheyTookOurPark.</em> She clicked. A mother in the northern district had posted a video of her son crying at the chain-link fence that now surrounded the playground equipment. The video had seventeen thousand resonances. The comments were divided between sympathy and accusation — <em>you probably voted for open borders, this is what you get</em> and <em>this is monstrous, we have to stop this</em> and <em>the Feed has spoken, deal with it.</em></p>
+
+    <p>Mira closed the Feed. She did not sleep well.</p>
+
+    <p>In the morning, the park directive had been reversed. A counter-trend had surged overnight: <em>#ChildrenBeforePolitics.</em> The detention center would be built on the old industrial lots by the river instead. The Feed had corrected itself. The system worked.</p>
+
+    <p>Mira felt relief so sharp it was almost pain. She told herself this was proof — the Consensus could self-correct. The quiet ones could still be heard, if they screamed loud enough.</p>
+
+    <p>She did not ask herself what happened to the people who couldn't scream at all.</p>
+  </div>
+
+  <!-- Interlude 2 -->
+  <div class="interlude">
+    <h3>Interlude — Internal Memo, Ministry of Implementation (Year One, Month Four)</h3>
+    <p><strong>FROM:</strong> A. Voss, Senior Implementation Officer<br>
+    <strong>TO:</strong> M. Okonkwo, Implementation Specialist<br>
+    <strong>SUBJECT:</strong> Threshold Calibration</p>
+    <p>Mira —</p>
+    <p>The action threshold has been lowered again. It's now 0.7% of active users within a 72-hour window. That's roughly 350,000 people, in a nation of fifty million.</p>
+    <p>I'm not supposed to tell you this, but I'm telling you anyway: the old parliament required a majority of elected representatives to pass a law. That was 51% of 400 people — 204 individuals, each accountable to a constituency, each subject to removal.</p>
+    <p>We have replaced 204 accountable people with 350,000 anonymous accounts. I am not certain this is progress.</p>
+    <p>Delete this after reading.</p>
+    <p><em>— A.</em></p>
+  </div>
+
+  <!-- Chapter Three -->
+  <div class="chapter">
+    <h2>Chapter Three<br>The Widow Who Spoke</h2>
+
+    <p>Her name was Elena Varga, and she became the most powerful person in the nation without ever intending to.</p>
+
+    <p>Elena was thirty-four, a widow, a mother of two, a part-time bookkeeper in a coastal town that smelled of salt and diesel. Her husband had been killed three years earlier in a workplace accident at the shipping yards — a crane failure that the old government had investigated and then, quietly, forgotten. She had no political ambitions. She had no ideology beyond the belief that her children should not have to grow up in a world that treated their father's death as a rounding error.</p>
+
+    <p>What she had was grief. And grief, on the Feed, was rocket fuel.</p>
+
+    <p>She posted a single message, late one night, after the children were asleep: <em>My husband died because a company cut corners and the government let them. His name was Tomas. He was thirty-six. I want the executives to stand in a room and explain to my son why his father is not coming home.</em></p>
+
+    <p>The post caught. It spread. Within forty-eight hours, it had crossed the action threshold. The Ministry of Implementation received a directive: <em>Investigate all workplace fatalities from the past decade. Hold executives personally liable. Name them.</em></p>
+
+    <p>Mira was assigned to the Varga case. She flew to the coastal town, took a taxi to the widow's apartment, and sat across from Elena at a kitchen table covered in children's drawings and unpaid bills.</p>
+
+    <p>"I'm here to help," Mira said.</p>
+
+    <p>Elena looked at her with eyes that had done all their crying years ago and now held only a flat, patient exhaustion. "No one helped before."</p>
+
+    <p>"The Consensus is different."</p>
+
+    <p>"Is it."</p>
+
+    <p>Mira laid out the process. The investigation would be thorough. The executives would be summoned. The Feed would be watching. Elena listened without expression, her hands folded on the table, her wedding ring catching the kitchen light.</p>
+
+    <p>"Tomas used to say," Elena said finally, "that the only thing worse than being ignored was being noticed by the wrong people."</p>
+
+    <p>"I don't understand."</p>
+
+    <p>"You will."</p>
+
+    <p>The investigation took three months. The executives were named. Their assets were seized. Two of them fled the country before the judgments were finalized; the third, a man named Corrigan, chose to stay and face the Feed. He gave a press conference in which he apologized, wept, and offered his entire fortune as restitution. The Feed was not satisfied. The Feed wanted more.</p>
+
+    <p><em>#MakeHimPay</em> trended for six days. The action threshold was crossed. Corrigan was sentenced to indefinite detention in a facility that had, until recently, been a shopping mall.</p>
+
+    <p>Mira watched the sentencing on her screen. She felt something she couldn't name — not satisfaction, not guilt, but a third thing, a hollow space where satisfaction should have been.</p>
+
+    <p>She called Elena to tell her the news.</p>
+
+    <p>"It's done," Mira said. "He'll never hurt anyone again."</p>
+
+    <p>Elena was silent for a long moment. When she spoke, her voice was strange — not grateful, not relieved, but something closer to dread.</p>
+
+    <p>"I didn't ask for that," she said. "I asked for him to explain. To look at my son."</p>
+
+    <p>"The Feed decided —"</p>
+
+    <p>"The Feed decided what I never asked for." Elena's voice cracked, just slightly, before flattening again. "Do you know what happens now? To his family? His children?"</p>
+
+    <p>Mira didn't answer.</p>
+
+    <p>"Tomas would have hated this," Elena said. "He believed in second chances. He gave me one, once. I was not a good person when we met."</p>
+
+    <p>The line went quiet. Mira sat in her office, the flickering fluorescent buzzing overhead, and stared at the terminal where the Feed continued to scroll, endlessly, hungrily, waiting for the next thing to care about.</p>
+  </div>
+
+  <!-- Interlude 3 -->
+  <div class="interlude">
+    <h3>Interlude — A Child's Drawing (Recovered from the Corrigan Residence)</h3>
+    <blockquote>
+      <p><em>A crayon drawing on lined paper, found in a bedroom drawer during the asset seizure. It depicts a stick-figure family — a man, a woman, two small children — standing in front of a house with a yellow sun in the corner. Beneath it, in a child's uneven letters:</em></p>
+      <p>"daddy come home soon"</p>
+      <p><em>The drawing was catalogued as Item 47 in the seizure manifest. It was not returned to the family. There was no procedure for returning drawings.</em></p>
+    </blockquote>
+  </div>
+
+  <!-- Chapter Four -->
+  <div class="chapter">
+    <h2>Chapter Four<br>The Deportation</h2>
+
+    <p>It began, as these things always do, with a single post.</p>
+
+    <p>The user was anonymous — a throwaway account created minutes before the message went live. The post was three sentences long, written in the flat, unpunctuated style of someone typing with their thumbs on a bus:</p>
+
+    <p><em>why are there still immigrants in this country when our own people are sleeping on the streets. send them all back. every single one. if the feed really listens then prove it</em></p>
+
+    <p>The post received 847 resonances in its first hour. By hour three, it had crossed 10,000. By the end of the day, it was the most amplified signal in the nation's history.</p>
+
+    <p>Mira saw it happen in real time. She was at her desk, processing a routine directive about school lunch funding, when the alert flashed across her terminal: <em>TRENDING — ACTION THRESHOLD PROJECTED IN 14 HOURS.</em> She opened the trend and read the post, then read it again, then closed it and sat very still.</p>
+
+    <p>Aldric appeared at her shoulder. He had a habit of moving without sound, a ghost in a government building.</p>
+
+    <p>"It's going to cross," he said.</p>
+
+    <p>"It can't. It's — there are procedures. There are treaties."</p>
+
+    <p>"The treaties were nullified in Month Two. You processed the nullification yourself."</p>
+
+    <p>Mira had forgotten. Or rather, she had not forgotten — she had simply not connected the dots. The nullification of international treaties had been a trending topic for three days in February. The Feed had decided that foreign entanglements were a drain on national resources. Mira had drafted the implementation order, filed it, and moved on to the next thing. She had not thought about what it meant.</p>
+
+    <p>Now she understood. There was nothing between the Feed and the deportation of four million people except the arithmetic of attention.</p>
+
+    <p>"We can't do this," she said.</p>
+
+    <p>"We can. We will. The threshold will cross tonight, and tomorrow morning we will receive the directive, and by tomorrow afternoon we will begin implementation." Aldric's voice was calm, administrative, the voice of a man reading a weather report. "I suggest you prepare the logistics."</p>
+
+    <p>"Logistics." The word tasted like ash.</p>
+
+    <p>"Transportation. Housing on the other side. Processing centers. The Feed won't specify how — it never does. That's our job."</p>
+
+    <p>Mira turned to face him. "Aldric. Four million people."</p>
+
+    <p>"Yes."</p>
+
+    <p>"Children. Families. People who have lived here for decades."</p>
+
+    <p>"Yes."</p>
+
+    <p>"And you're going to help me do this."</p>
+
+    <p>Aldric was quiet for a moment. The fluorescent buzzed. Somewhere down the hall, a printer whirred to life and died again.</p>
+
+    <p>"I served three administrations," he said finally. "I implemented policies I disagreed with under every single one. The difference now is that I can't tell myself the people didn't ask for it. They did. They are. Right now, as we speak, they are asking for it."</p>
+
+    <p>"That doesn't make it right."</p>
+
+    <p>"No." He met her eyes. "It doesn't."</p>
+
+    <p>The threshold crossed at 2:14 AM. Mira was still at her desk. She watched the counter tick over — 350,001 resonances — and felt something inside her go very cold and very still.</p>
+
+    <p>The directive arrived at 6:00 AM. <em>Deport all non-citizen residents. Begin with those of working age. Complete within eighteen months. The Feed has spoken.</em></p>
+
+    <p>Mira opened her logistics software and began to type.</p>
+  </div>
+
+  <!-- Chapter Five -->
+  <div class="chapter">
+    <h2>Chapter Five<br>The Economy of Outrage</h2>
+
+    <p>The deportation was, by any administrative measure, a success.</p>
+
+    <p>Mira's logistics plan was efficient, thorough, and almost entirely bloodless. Processing centers were established in former convention halls. Transportation was arranged through a combination of chartered flights, repurposed cargo ships, and, in the early weeks, buses — long convoys of white buses that rolled through city streets at dawn, collecting families from their homes before the traffic woke.</p>
+
+    <p>The Feed watched. The Feed approved. The resonance counters climbed with each new convoy, each new video of buses pulling away from curbs, each new post celebrating the emptying of neighborhoods that had been, until yesterday, someone's home.</p>
+
+    <p><em>#FinallyListening</em> trended for three consecutive weeks.</p>
+
+    <p>Mira did not watch the videos. She processed the manifests instead — names, ages, countries of origin, destinations. The software required her to enter a "disposition code" for each individual. The options were: <em>VOLUNTARY, INVOLUNTARY, DECEASED.</em> She never selected the third option, but the field was there, waiting, and she understood that someone, somewhere, had anticipated its necessity.</p>
+
+    <p>The economy, in the short term, improved. This was not propaganda — it was arithmetic. Fewer people meant less strain on housing, on healthcare, on the schools that the Feed had been complaining about for months. Wages rose in the sectors where immigrants had been concentrated, because the employers who had relied on cheap labor now had to compete for workers. The Feed celebrated this as proof of concept.</p>
+
+    <p><em>See?</em> the posts read. <em>We were right. The numbers don't lie.</em></p>
+
+    <p>What the numbers didn't show: the empty desks in the hospitals, where foreign-trained doctors had been pulled from their shifts. The crops rotting in the fields because the hands that had harvested them were now on the other side of an ocean. The children — citizens, born here — who came home from school to find their parents gone, a government notice on the kitchen table, a phone number that rang and rang and was never answered.</p>
+
+    <p>The numbers didn't show any of that, because the Feed didn't ask.</p>
+
+    <p>Mira received a promotion in Month Eight. Senior Implementation Officer, with a staff of twelve and an office with a window. She accepted it without ceremony. Aldric shook her hand in the hallway, his grip dry and brief.</p>
+
+    <p>"You're good at this," he said.</p>
+
+    <p>"I know."</p>
+
+    <p>"That wasn't a compliment."</p>
+
+    <p>"I know that too."</p>
+
+    <p>She went to her new office and closed the door and sat at her new desk and looked out the window at the city below. The streets were cleaner than they had been a year ago. The parks were emptier. The Feed was quiet tonight — no major trends, no action thresholds approaching. A rare stillness.</p>
+
+    <p>She opened her personal terminal and navigated to a forum she had found months ago, a small corner of the network where people posted under pseudonyms and the resonance counters were disabled. The forum was called <em>The Quiet Room.</em> Its membership was small — a few thousand, by her estimate — and its content was careful, coded, oblique. No one said anything directly. No one had to.</p>
+
+    <p>A post from that evening, by a user called <em>last_lamp</em>:</p>
+
+    <blockquote>
+      <p><em>I saw a child today, sitting alone on a bench in the park. She was maybe seven. She was holding a piece of paper. I asked her what it was. She said it was a letter to her mother, but she didn't know where to send it. I didn't know what to tell her. I still don't.</em></p>
+    </blockquote>
+
+    <p>Mira closed the terminal. She did not cry. She had stopped crying sometime around Month Four, and the ability had not returned.</p>
+  </div>
+
+  <!-- Interlude 4 -->
+  <div class="interlude">
+    <h3>Interlude — Shipping Manifest, Fragment (Year One, Month Nine)</h3>
+    <p><strong>VESSEL:</strong> <em>Concord Dawn</em>, Registry No. 4472-K<br>
+    <strong>DEPARTURE:</strong> Port of Valemont, 04:17, 14th of Ninth Month<br>
+    <strong>DESTINATION:</strong> Designated Reception Zone 3 (coordinates redacted)<br>
+    <strong>CARGO MANIFEST (PARTIAL):</strong></p>
+
+    <table>
+      <thead>
+        <tr><th>NAME</th><th>AGE</th><th>ORIGIN</th><th>DISPOSITION</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Almeida, R.</td><td>41</td><td>Southern Provinces</td><td>INVOLUNTARY</td></tr>
+        <tr><td>Almeida, S.</td><td>9</td><td>Southern Provinces</td><td>INVOLUNTARY</td></tr>
+        <tr><td>Almeida, T.</td><td>7</td><td>Southern Provinces</td><td>INVOLUNTARY</td></tr>
+        <tr><td>Chen, L.</td><td>58</td><td>Eastern Reaches</td><td>VOLUNTARY</td></tr>
+        <tr><td>Chen, M.</td><td>62</td><td>Eastern Reaches</td><td>VOLUNTARY</td></tr>
+        <tr><td>da Silva, J.</td><td>23</td><td>Capital District</td><td>INVOLUNTARY</td></tr>
+      </tbody>
+    </table>
+
+    <p><em>Note appended by processing officer: "Family Almeida — children are citizens by birth. Mother requested they stay. Request denied per Directive 447. Children to accompany parent. No exceptions."</em></p>
+    <p><em>The manifest continues for 847 pages.</em></p>
+  </div>
+
+  <!-- Chapter Six -->
+  <div class="chapter">
+    <h2>Chapter Six<br>The Counter-Revolution That Wasn't</h2>
+
+    <p>There was, briefly, a resistance.</p>
+
+    <p>It formed in the ninth month, after the deportation had passed the two-million mark and the Feed's attention had begun to wander. A coalition of academics, former judges, and exiled politicians — the ones who had fled before the Consensus could reach them — issued a statement from an undisclosed location. The statement was long, carefully argued, and utterly ineffective.</p>
+
+    <p><em>The Consensus is not democracy,</em> it read. <em>It is mob rule dressed in the language of participation. A system that measures only volume cannot distinguish between justice and outrage, between deliberation and panic, between the considered will of the people and the amplified tantrum of the loudest.</em></p>
+
+    <p>The statement was posted to the Feed. It received 1,203 resonances in its first day — a respectable number, but nowhere near the action threshold. The Feed's algorithm, doing what it was designed to do, buried it beneath a trending topic about a celebrity divorce.</p>
+
+    <p>Mira read the statement in her office, the door closed, the blinds drawn. She read it twice. She agreed with every word. She did not resonate with it, because resonating with it would have attached her name to a dissident document, and she had seen what happened to people whose names appeared in the wrong contexts.</p>
+
+    <p>The resistance tried other tactics. They launched a pirate broadcast — a radio signal that cut into the Feed's audio channels for seventeen minutes before it was traced and shut down. They printed pamphlets and left them in public places, a gesture so antiquated it was almost touching. They organized a march in the capital, and three hundred people showed up, and the Feed's counter-protest — organized in response, because the Feed was nothing if not responsive — drew twelve thousand.</p>
+
+    <p>The march was dispersed. The marchers were identified, catalogued, and subjected to what the Ministry called "resonance review" — a process by which their Feed accounts were analyzed for patterns of dissent, and their access to public services was adjusted accordingly. No one was arrested. No one needed to be. A person whose resonance score fell below a certain threshold found that their bank accounts froze, their medical appointments were cancelled, their children's school enrollment was flagged. The system did not punish. It simply withdrew.</p>
+
+    <p>By the end of the tenth month, the resistance was gone. Not defeated — just quiet. The Quiet Room forum went dark. The pirate broadcasts stopped. The pamphlets stopped appearing on park benches.</p>
+
+    <p>Mira did not know if the resisters had been silenced or if they had simply given up. She was not sure the distinction mattered.</p>
+  </div>
+
+  <!-- Chapter Seven -->
+  <div class="chapter">
+    <h2>Chapter Seven<br>The Ledger of the Dead</h2>
+
+    <p>In the eleventh month, the Feed turned its attention to crime.</p>
+
+    <p>The trend began, as always, with a single incident — a convenience store robbery in the western district that ended in a death. The victim was a young woman, a clerk working the night shift to pay for her education. Her name was Amara. She was twenty-two. The Feed learned her name and made her a saint.</p>
+
+    <p><em>#JusticeForAmara</em> crossed the action threshold in under six hours. The directive that followed was the most sweeping penal reform in the nation's history: mandatory death penalty for violent crime, no appeals, no exceptions, no delays. The Feed had decided that the old system — trials, evidence, the presumption of innocence — was a luxury the nation could no longer afford.</p>
+
+    <p>Mira processed the directive. She had stopped asking questions by then.</p>
+
+    <p>The executions began within the week. The Ministry converted a wing of the old parliament building into an execution chamber — a symbolic choice that someone in Communications had suggested and the Feed had approved. The first to die was the man who had killed Amara. His name was Darius Cole. He was twenty-seven. He had a history of mental illness that the old system had documented and then ignored. The Feed did not care about his history. The Feed cared about Amara.</p>
+
+    <p><em>#AmaraGotJustice</em> trended for four days.</p>
+
+    <p>The executions continued. The threshold for "violent crime" was broadened, then broadened again. Assault. Armed robbery. Then, in the twelfth month, a new trend: <em>#WhatAboutTheCorrupt.</em> The Feed decided that financial crimes — embezzlement, fraud, the kind of white-collar theft that the old system had punished with fines and probation — were also eligible for the death penalty. The logic was simple: stealing someone's life savings was a kind of murder, just slower.</p>
+
+    <p>Mira's office received a new software update. The disposition codes now included: <em>EXECUTED.</em> The field that had once seemed like a grim hypothetical was now the most commonly selected option.</p>
+
+    <p>She kept a private ledger. She told herself it was for record-keeping, for accountability, for the future historians who would need to know what had happened. But she knew, in the part of herself that still felt things, that it was a penance. A small, useless penance.</p>
+
+    <p>The ledger was a simple spreadsheet. Name, age, crime, date of execution, last words. She compiled it from the Ministry's records, late at night, when the building was empty and the Feed was quiet. She did not know why she was doing it. She only knew that someone had to.</p>
+
+    <p>By the end of the first year of the Consensus, the ledger contained 2,847 names.</p>
+
+    <p>The last entry for Year One read:</p>
+
+    <blockquote>
+      <p><em>Voss, Aldric. 54. Sedition (resonance review flagged dissident sympathies). 31st of Twelfth Month. Last words: "I served three administrations. This one was the most honest."</em></p>
+    </blockquote>
+
+    <p>Mira closed the ledger. She did not cry. She had stopped crying months ago, and the ability had not returned, and she was beginning to suspect it never would.</p>
+  </div>
+
+  <!-- Interlude 5 -->
+  <div class="interlude">
+    <h3>Interlude — The Last Entry in Aldric Voss's Personal Terminal</h3>
+    <blockquote>
+      <p><em>Recovered from Ministry archives, classified and then declassified by an unknown party.</em></p>
+      <p><em>I used to believe that the worst thing a government could do was lie to its people. I was wrong. The worst thing a government can do is tell the truth — the whole truth, the people's truth, the truth of every fear and grievance and half-formed thought that passes through a human mind at three in the morning. Because that truth, unfiltered, unmediated, unsoftened by wisdom or mercy or simple patience — that truth is a monster.</em></p>
+      <p><em>We built a machine to listen to the monster. We called it democracy. We called it progress. We called it the Consensus.</em></p>
+      <p><em>The monster is us.</em></p>
+      <p><em>— A.V.</em></p>
+    </blockquote>
+  </div>
+
+  <!-- Chapter Eight -->
+  <div class="chapter">
+    <h2>Chapter Eight<br>The Quiet Ones</h2>
+
+    <p>Mira's mother died in the fourteenth month.</p>
+
+    <p>It was not the Consensus that killed her — it was the diabetes, the same diabetes that the Consensus had made treatable in those first bright months. But the Consensus had also, in the intervening year, reallocated healthcare resources toward trending priorities. Diabetes was no longer trending. The insulin subsidies had been redirected to a new initiative: mandatory genetic screening for all citizens, a trend that had crossed the threshold after a celebrity posted about her child's rare condition.</p>
+
+    <p>Mira's mother could not afford the unsubsidized insulin. She rationed what she had. She died in her sleep, alone in her apartment, three days before Mira's scheduled visit.</p>
+
+    <p>Mira found her. She sat with the body for two hours before calling anyone, because she knew that once she called, the death would be logged, and the log would be fed into the system, and the system would process it without grief, without pause, without the slightest acknowledgment that this woman had been a person and not a data point.</p>
+
+    <p>She buried her mother in a cemetery on the outskirts of the capital, in a plot that cost more than she could afford. The funeral was small — Mira, a few neighbors, a cousin who had traveled from the eastern provinces and spent the entire service looking at her phone, scrolling the Feed.</p>
+
+    <p>After the funeral, Mira went back to her office. She had taken the day off, officially, but she didn't know where else to go. The office was empty. The building was quiet. She sat at her desk and opened her ledger and added a new entry:</p>
+
+    <blockquote>
+      <p><em>Okonkwo, Grace. 61. No crime. No execution. Just a system that stopped caring. 17th of Fourteenth Month. Last words: unknown.</em></p>
+    </blockquote>
+
+    <p>She stared at the entry for a long time. Then she closed the ledger and opened the Feed.</p>
+
+    <p>A new trend was forming. Something about education reform. Something about teachers who taught the wrong things. The language was heated, the capital letters were accumulating, the resonance counter was climbing.</p>
+
+    <p>Mira watched the counter. She did not resonate. She did not amplify. She did not post.</p>
+
+    <p>She was, she realized, one of the quiet ones now. The ones who had stopped talking because talking didn't matter, because the screaming was what got heard, because the arithmetic of attention had no room for silence.</p>
+
+    <p>She thought about Aldric. She thought about Elena Varga, the widow who had asked for an explanation and received a destruction. She thought about the child on the bench, holding a letter to a mother who was already across an ocean. She thought about her own mother, alone in the dark, rationing medicine that the nation had once promised would always be available.</p>
+
+    <p>She thought about the monument to the Unnamed Dead, torn down for being insufficiently grateful.</p>
+
+    <p>She thought about the ledger, and the names in it, and the names that would be added tomorrow, and the day after, and the day after that.</p>
+
+    <p>And then, because there was nothing else to do, she went back to work.</p>
+  </div>
+
+  <!-- Chapter Nine -->
+  <div class="chapter">
+    <h2>Chapter Nine<br>The Last Honest Observer</h2>
+
+    <p>In the eighteenth month, the Consensus faced its first external threat.</p>
+
+    <p>A neighboring nation — one of the few that had not yet adopted a Feed-based governance model — announced sanctions. The official reason was humanitarian concern. The real reason, Mira suspected, was fear. The Consensus was contagious. Its promise — true democracy, direct voice, the end of political elites — was seductive, and seductive ideas do not respect borders.</p>
+
+    <p>The Feed's response was immediate and predictable. <em>#DefendTheConsensus</em> crossed the action threshold in under three hours. The directive that followed authorized the formation of a citizen militia, the seizure of foreign assets, and the expulsion of all remaining foreign nationals. The nation was preparing for war.</p>
+
+    <p>Mira processed the directive. She had become very good at processing directives.</p>
+
+    <p>The war did not come — not yet. The sanctions remained in place, a slow strangulation rather than a sudden blow. The economy, which had briefly improved after the deportation, began to falter. Trade routes had been disrupted. Skilled workers were gone. The fields that had once fed the nation were now fallow, the hands that had worked them scattered across reception zones on the other side of the world.</p>
+
+    <p>The Feed did not notice. The Feed was busy with other things — a scandal involving a popular musician, a debate about the proper way to discipline children, a trend about the color of the national flag. The economy was not trending. The empty fields were not trending. The quiet ones, as always, were not trending.</p>
+
+    <p>Mira's ledger had grown to 4,203 names. She had stopped adding last words — there were too many, and most of them were the same. <em>I didn't do it. Please. Tell my family.</em> She had heard these words so many times, in so many execution transcripts, that they had lost all meaning. They were just sounds now, vibrations in the air, data points in a spreadsheet.</p>
+
+    <p>She was thirty years old. She had been working for the Consensus for eighteen months. She had implemented the deportation of four million people, the execution of thousands, the dismantling of every institution that had once stood between the people's will and its consequences. She had done it efficiently, thoroughly, and without complaint.</p>
+
+    <p>She was, by any objective measure, a monster.</p>
+
+    <p>She did not feel like a monster. She felt tired. She felt hollow. She felt like a person who had been asked to do impossible things and had done them, because the alternative — refusal, resistance, the resonance review — was unthinkable. She had chosen survival over conscience, and survival, it turned out, was not the same as living.</p>
+
+    <p>One night, very late, she opened the Quiet Room forum. It was still there — not dead, just dormant, a few hundred users posting in careful code about the weather, about their gardens, about anything except the thing they were all thinking. She scrolled through the posts until she found one by <em>last_lamp</em>, the user who had written about the child on the bench.</p>
+
+    <blockquote>
+      <p><em>I still think about her. The girl with the letter. I wonder if she ever found her mother. I wonder if anyone is looking for her. I wonder if anyone is looking for any of us.</em></p>
+      <p><em>Probably not. The Feed doesn't look for people. The Feed only looks for the next thing to be angry about.</em></p>
+      <p><em>I'm tired of being angry. I'm tired of being afraid. I'm tired of being quiet.</em></p>
+      <p><em>But I don't know what else to be.</em></p>
+    </blockquote>
+
+    <p>Mira read the post three times. Then she did something she had never done before. She replied.</p>
+
+    <blockquote>
+      <p><em>@last_lamp: Neither do I. But I keep a ledger. It's not much. It's all I have.</em></p>
+    </blockquote>
+
+    <p>She closed the terminal. She went to the window and looked out at the city — the clean streets, the empty parks, the monuments to the dead that had been built and torn down and built again. The Feed was quiet tonight. The counters were still. The nation was sleeping.</p>
+
+    <p>Tomorrow, the Feed would wake. Tomorrow, there would be new trends, new thresholds, new directives. Tomorrow, Mira would process them.</p>
+
+    <p>But tonight, she had spoken. Quietly, anonymously, to a stranger on a dying forum. It was not resistance. It was not redemption. It was just a voice, in the dark, saying: <em>I am still here.</em></p>
+
+    <p>It was not enough. It would never be enough.</p>
+
+    <p>But it was something.</p>
+  </div>
+
+  <!-- Epilogue -->
+  <div class="epilogue">
+    <h2>Epilogue<br>The Last Post</h2>
+
+    <div class="interlude">
+      <h3>Found Document</h3>
+      <blockquote>
+        <p><em>Recovered from the Quiet Room forum archives, timestamped three years after the founding of the Consensus. Author unknown. The forum was shut down by the Ministry of Information forty-seven minutes after this post went live.</em></p>
+        <p><em>They called it the Consensus because consensus sounds like agreement, and agreement sounds like peace. But it was never consensus. It was a contest — who could scream loudest, who could hurt most, who could turn their private wound into a public weapon.</em></p>
+        <p><em>We thought we were building a government that listened. We built a government that amplifies. And the thing about amplification is that it doesn't make the signal clearer. It just makes it louder.</em></p>
+        <p><em>I don't know how to fix this. I don't know if it can be fixed. I only know that somewhere, right now, someone is typing a post that will become a law, and that law will hurt people, and those people will scream, and their screaming will become new laws, and the cycle will continue until there is no one left to scream.</em></p>
+        <p><em>Or until someone decides to stop.</em></p>
+        <p><em>I'm stopping. This is my last post. I don't know if anyone will read it. I don't know if it matters.</em></p>
+        <p><em>But I'm stopping.</em></p>
+        <p><em>— no_signal</em></p>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- End -->
+  <div class="end-mark">
+    <p>— End of <em>The Ledger of the Loudest</em> —</p>
+  </div>
+
+</div>
+
+</body>
+</html>
